@@ -33,10 +33,11 @@ On Apple platforms the manifest also declares at least version 27 for each platf
 platforms: [.macOS("27.0"), .iOS("27.0")]
 ```
 
-SwiftPM names a package by the last part of its URL, so the `package:` name changes in every product the manifest takes from it. Where another dependency still takes `https://github.com/pointfreeco/swift-case-paths`, the root package also sets a mirror, and SwiftPM fetches this fork in its place:
+SwiftPM names a package by the last part of its URL, so the `package:` name changes in every product the manifest takes from it. Where another dependency still takes `https://github.com/pointfreeco/swift-case-paths`, the root package also sets a mirror, and SwiftPM fetches this fork in its place. SwiftPM reads the address with `.git` at its end as another one, so write the address as the other dependency writes it: set the line that fits, or both:
 
 ```sh
 swift package config set-mirror --original https://github.com/pointfreeco/swift-case-paths --mirror https://github.com/rule-forks/pointfreeco-swift-case-paths
+swift package config set-mirror --original https://github.com/pointfreeco/swift-case-paths.git --mirror https://github.com/rule-forks/pointfreeco-swift-case-paths
 ```
 
 The same holds for `https://github.com/pointfreeco/swift-issue-reporting`: this package stands on its fork, so a dependency that takes the original needs the mirror to `https://github.com/rule-forks/pointfreeco-swift-issue-reporting` too.
