@@ -1,1 +1,1 @@
-@_exported import CasePathsCore
+@_exported public import CasePathsCore

@@ -1,0 +1,1 @@
+struct UnwrappingCase: Swift.Error {}
