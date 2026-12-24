@@ -112,9 +112,13 @@ final class CasePathsTests: XCTestCase {
     )
   }
 
-  func testCasePathableModify() {
+  func testCasePathableModify() throws {
     var foo = Foo.bar(.int(21))
-    foo.modify(\.bar.int) { $0 *= 2 }
+    #if ThrowingModify
+      try foo.modify(\.bar.int) { $0 *= 2 }
+    #else
+      foo.modify(\.bar.int) { $0 *= 2 }
+    #endif
     XCTAssertEqual(foo, .bar(.int(42)))
   }
 
@@ -122,9 +126,13 @@ final class CasePathsTests: XCTestCase {
     func testCasePathableModify_Failure() {
       guard ProcessInfo.processInfo.environment["CI"] == nil else { return }
       var foo = Foo.bar(.int(21))
-      XCTExpectFailure {
-        foo.modify(\.baz.string) { $0.append("!") }
-      }
+      #if ThrowingModify
+        XCTAssertThrowsError(try foo.modify(\.baz.string) { $0.append("!") })
+      #else
+        XCTExpectFailure {
+          foo.modify(\.baz.string) { $0.append("!") }
+        }
+      #endif
       XCTAssertEqual(foo, .bar(.int(21)))
     }
   #endif
