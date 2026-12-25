@@ -48,6 +48,10 @@ Name the branch `main`: there are no version tags until rule.codes' packages hav
 
 No rule.codes package depends on this one.
 
+## What differs from swift-case-paths
+
+- added `CasePaths.EnumTypeDescriptor.==(_:_:)`: the original has the same operator, made by the compiler. This package builds with strict memory safety, which refuses the compiler's comparison of the raw pointer, so the operator is written out.
+
 ## License
 
 This package's own code is under AGPL 3.0 only, in `LICENSE`. rule.codes sells a commercial licence for it at https://rule.codes. The names, documentation and the code marked above as Point-Free's are Point-Free's, under the MIT licence in `LICENSE-MIT`. Each file that comes from the upstream keeps its header.

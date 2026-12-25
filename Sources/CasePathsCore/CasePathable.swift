@@ -90,7 +90,12 @@ extension CasePathable {
         dynamicMember keyPath: KeyPath<Self.AllCasePaths, AnyCasePath<Self, Value>>
     ) -> Value {
         @available(*, unavailable)
-        get { fatalError("The value of a case can be set, not read, without an optional.") }
+        get {
+            guard let value = Self.allCasePaths[keyPath: keyPath].extract(from: self) else {
+                fatalError("The enum holds another case.")
+            }
+            return value
+        }
         set {
             let casePath = Self.allCasePaths[keyPath: keyPath]
             guard casePath.extract(from: self) != nil else {
