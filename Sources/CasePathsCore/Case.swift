@@ -31,7 +31,7 @@ extension Case {
         dynamicMember keyPath: KeyPath<Value.AllCasePaths, AnyCasePath<Value, AppendedValue>>
     ) -> Case<AppendedValue>
     where Value: CasePathable {
-        Case<AppendedValue>(prism: prism.appending(Value.allCasePaths[keyPath: keyPath].prism))
+        appending(Value.allCasePaths[keyPath: keyPath])
     }
 
     public func _embed(_ value: Value) -> Any {
@@ -44,6 +44,16 @@ extension Case {
 }
 
 extension Case {
+    func appending<Next>(_ path: AnyCasePath<Value, Next>) -> Case<Next> {
+        let prism = self.prism
+        return Case<Next>(
+            prism: .init(
+                embed: { prism.embed(path.embed($0)) },
+                extract: { prism.extract($0).flatMap { path.extract(from: $0) } }
+            )
+        )
+    }
+
     func root<Root>(embedding value: Value) -> Root {
         guard let root = _embed(value) as? Root else {
             mismatched(Root.self)

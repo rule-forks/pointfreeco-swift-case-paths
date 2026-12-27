@@ -205,8 +205,6 @@ extension AnyCasePath where Value: CasePathable {
     public subscript<AppendedValue>(
         dynamicMember keyPath: KeyPath<Value.AllCasePaths, AnyCasePath<Value, AppendedValue>>
     ) -> AnyCasePath<Root, AppendedValue> {
-        AnyCasePath<Root, AppendedValue>(
-            prism: prism.appending(Value.allCasePaths[keyPath: keyPath].prism)
-        )
+        appending(Value.allCasePaths[keyPath: keyPath])
     }
 }

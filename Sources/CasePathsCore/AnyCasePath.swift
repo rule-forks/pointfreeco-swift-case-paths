@@ -1,24 +1,20 @@
-import Optic
-
 @dynamicMemberLookup
 public struct AnyCasePath<Root, Value>: Sendable {
-    let prism: Optic<Root, Root, Value, Value>.Prism.Sendable
-
-    init(prism: Optic<Root, Root, Value, Value>.Prism.Sendable) {
-        self.prism = prism
-    }
+    private let _embed: @Sendable (Value) -> Root
+    private let _extract: @Sendable (Root) -> Value?
 
     public init(
         embed: @escaping @Sendable (Value) -> Root,
         extract: @escaping @Sendable (Root) -> Value?
     ) {
-        self.init(prism: .init(embed: { embed($0) }, extract: { extract($0) }))
+        self._embed = embed
+        self._extract = extract
     }
 }
 
 extension AnyCasePath where Root == Value {
     public init() where Root == Value {
-        self.init(prism: .identity)
+        self.init(embed: { $0 }, extract: { $0 })
     }
 }
 
@@ -29,6 +25,12 @@ extension AnyCasePath: CustomDebugStringConvertible {
 }
 
 extension AnyCasePath {
+    func appending<Next>(_ path: AnyCasePath<Value, Next>) -> AnyCasePath<Root, Next> {
+        AnyCasePath<Root, Next>(
+            embed: { self.embed(path.embed($0)) },
+            extract: { self.extract(from: $0).flatMap { path.extract(from: $0) } }
+        )
+    }
 
     public static func _$embed(
         _ embed: @escaping (Value) -> Root,
@@ -40,10 +42,10 @@ extension AnyCasePath {
     }
 
     public func embed(_ value: Value) -> Root {
-        prism.embed(value)
+        _embed(value)
     }
 
     public func extract(from root: Root) -> Value? {
-        prism.extract(root)
+        _extract(root)
     }
 }
