@@ -1,8 +1,8 @@
 # pointfreeco-swift-case-paths
 
-Building this package gives a work under the AGPL 3.0 (`LICENSE`) or under rule.codes' commercial licence, sold at https://rule.codes.
+A fork of [pointfreeco/swift-case-paths](https://github.com/pointfreeco/swift-case-paths) 1.11.1: its API over rule.codes' packages. Not affiliated with pointfreeco.
 
-A fork of `pointfreeco/swift-case-paths`. Not affiliated with `pointfreeco`.
+The original is the work of pointfreeco, under the MIT licence, and is available at the link above. Its code in this fork keeps that licence and its notice (`LICENSE-MIT`). rule.codes' own code is under the AGPL 3.0 only, so the package as a whole is under the AGPL 3.0 (`LICENSE`), or under the [commercial licence](https://rule.codes/licence), which is not on sale yet.
 
 The API of Point-Free's [swift-case-paths](https://github.com/pointfreeco/swift-case-paths) 1.11.1, over rule.codes' [optic](https://github.com/rule-codes/optic).
 
@@ -54,6 +54,11 @@ No rule.codes package depends on this one.
 
 - added `CasePaths.EnumTypeDescriptor.==(_:_:)`: the original has the same operator, made by the compiler. This package builds with strict memory safety, which refuses the compiler's comparison of the raw pointer, so the operator is written out.
 
+## Notice
+
+The names, documentation and the code marked above as Point-Free's are Point-Free's, under the MIT licence in `LICENSE-MIT`. Each file that comes from the upstream keeps its header.
+
 ## License
 
-This package's own code is under AGPL 3.0 only, in `LICENSE`. rule.codes sells a commercial licence for it at https://rule.codes. The names, documentation and the code marked above as Point-Free's are Point-Free's, under the MIT licence in `LICENSE-MIT`. Each file that comes from the upstream keeps its header.
+- rule.codes' own code: the AGPL 3.0 only (`LICENSE`), or the [commercial licence](https://rule.codes/licence), which is not on sale yet.
+- The original's code: the MIT licence (`LICENSE-MIT`).
